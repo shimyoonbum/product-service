@@ -28,6 +28,8 @@ pipeline {
 
     stage('Build') {
       steps {
+        // Windows에서 커밋된 gradlew는 실행 권한이 없어 매번 부여합니다.
+        sh 'chmod +x ./gradlew'
         sh './gradlew bootJar --no-daemon'
       }
     }
