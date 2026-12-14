@@ -28,4 +28,10 @@ tasks.named('test') {
     useJUnitPlatform()
 }
 
+// plain jar(-plain.jar)를 만들지 않아 build/libs에는 실행용 jar 하나만 남습니다.
+// (Dockerfile의 COPY build/libs/*.jar가 파일 하나만 복사하도록 하기 위함)
+jar {
+    enabled = false
+}
+
 // 이 강의(Section 4)의 Jenkinsfile은 './gradlew bootJar'와 './gradlew test'를 그대로 호출합니다.
